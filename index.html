@@ -1,0 +1,786 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Life Cafe | Scan2Serve</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f1ca8d;
+  --brown:#3d2a20;
+  --orange:#b97848;
+  --muted:#8b786a;
+  --white:#c3880f9e;
+}
+body{
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'DM Sans',sans-serif;
+}
+button,select{font-family:inherit;cursor:pointer}
+
+.intro{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  background:
+    linear-gradient(#ab64157a,#21170c88),
+    url('images/hero.jpg') center/cover;
+  color:white;
+}
+.intro-content{
+  max-width:430px;
+  animation:fadeUp 1s ease;
+}
+.intro h1{
+  font:600 43px 'Playfair Display',serif;
+  margin-bottom:12px;
+}
+.intro p{letter-spacing:2px;font-size:12px}
+.explore{
+  margin-top:30px;
+  border:0;
+  border-radius:30px;
+  padding:14px 28px;
+  background:#fff;
+  color:var(--brown);
+  font-weight:700;
+}
+#main{display:none;padding-bottom:35px}
+header{
+  padding:20px 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #e8ddd0;
+}
+.brand{font:600 25px 'Playfair Display',serif}
+.table-tag{
+  background:#eadbca;
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+.container{max-width:1050px;margin:auto;padding:20px 16px}
+.welcome{
+  border-radius:20px;
+  padding:28px 22px;
+  background:#e9d9c7;
+  margin-bottom:22px;
+}
+.welcome small{color:#80634f}
+.welcome h2{
+  font:600 29px 'Playfair Display',serif;
+  margin:8px 0;
+}
+.welcome p{font-size:13px;color:#705b4b}
+.search{
+  width:100%;
+  padding:14px 17px;
+  border:1px solid #e5d9cc;
+  border-radius:13px;
+  background:var(--white);
+  outline:none;
+  font-size:14px;
+  margin-bottom:20px;
+}
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:17px;
+}
+.categories button{
+  flex-shrink:0;
+  border:1px solid #dfd1c2;
+  background:transparent;
+  color:var(--brown);
+  padding:9px 17px;
+  border-radius:25px;
+  font-size:12px;
+}
+.categories button.active{
+  background:var(--brown);
+  color:white;
+}
+.section-title{
+  font:600 25px 'Playfair Display',serif;
+  margin:10px 0 16px;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.card{
+  background:var(--white);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 4px 15px #3d2a200b;
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.card.visible{opacity:1;transform:translateY(0)}
+.food-img{
+  height:145px;
+  overflow:hidden;
+  background:#eadfd2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.food-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s ease;
+}
+.card:hover .food-img img{transform:scale(1.07)}
+.food-img .fallback{font-size:48px}
+.info{padding:12px}
+.info h3{font-size:14px;min-height:36px}
+.info .price{font-weight:700;margin:6px 0 10px;font-size:14px}
+
+.card-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+}
+.add{
+  background:var(--brown);
+  color:white;
+  border:0;
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+.quantity-control{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#efe5da;
+  border-radius:20px;
+  padding:4px 7px;
+  font-weight:700;
+  font-size:13px;
+}
+.quantity-control button{
+  width:24px;height:24px;
+  border:0;border-radius:50%;
+  background:white;color:var(--brown);
+  font-size:17px;
+}
+.quantity-control.pop{animation:pop .25s ease}
+.add:active,.quantity-control button:active{transform:scale(.92)}
+
+/* ICE CREAM FLAVOUR SELECT */
+.flavour-select{
+  width:100%;
+  padding:10px;
+  margin:5px 0 11px;
+  border:1px solid #dfd1c2;
+  border-radius:10px;
+  background:#fffaf3;
+  color:var(--brown);
+  font-size:12px;
+  outline:none;
+}
+.flavour-label{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:8px;
+}
+
+.addons,.cart-box{
+  background:var(--white);
+  padding:18px;
+  border-radius:17px;
+  margin-top:25px;
+}
+.addons h3,.cart-box h3{
+  font:600 22px 'Playfair Display',serif;
+  margin-bottom:13px;
+}
+.addon-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:11px 0;
+  border-bottom:1px solid #eee5dc;
+  font-size:13px;
+}
+.addon-row:last-child{border:0}
+.addon-row label{display:flex;gap:9px;align-items:center}
+.addon-row input{accent-color:var(--brown)}
+.syrup-options{
+  display:none;
+  padding:12px 0;
+  border-bottom:1px solid #eee5dc;
+}
+.syrup-options label{
+  font-size:12px;
+  color:var(--muted);
+}
+.syrup-options select{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:1px solid #dfd1c2;
+  border-radius:10px;
+  background:#fffdf9;
+  color:var(--brown);
+  font-size:13px;
+  outline:none;
+}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #eee5dc;
+  font-size:13px;
+}
+.cart-item small{color:var(--muted)}
+.bill-line{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  font-size:13px;
+}
+.total{
+  border-top:1px solid #e8ddd0;
+  margin-top:8px;
+  padding-top:14px;
+  font-weight:700;
+  font-size:17px;
+}
+.place-order{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  margin-top:15px;
+  background:#287b48;
+  color:white;
+  font-weight:700;
+  font-size:15px;
+}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  padding:12px;
+}
+footer{
+  text-align:center;
+  padding:30px 10px;
+  color:var(--muted);
+  font-size:12px;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pop{
+  0%{transform:scale(.85)}
+  60%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+@media(min-width:650px){
+  .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .food-img{height:190px}
+  .container{padding:28px 22px}
+}
+@media(min-width:900px){
+  .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<section class="intro" id="intro">
+  <div class="intro-content">
+    <h1>Dream Life Café</h1>
+    <p>GOOD FOOD. GOOD MOOD. GOOD LIFE.</p>
+    <button class="explore" onclick="enterCafe()">Explore Menu →</button>
+  </div>
+</section>
+
+<main id="main">
+
+<header>
+  <div class="brand">Dream Life Café</div>
+  <div class="table-tag">TABLE 01</div>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <small>WELCOME TO DREAM LIFE</small>
+    <h2>A little joy in every sip.</h2>
+    <p>Fresh flavours, delicious moments and good vibes.</p>
+  </section>
+
+  <input class="search" id="search"
+    placeholder="Search your favourite food..."
+    oninput="renderMenu()">
+
+  <div class="categories">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Coffee',this)">Coffee</button>
+    <button onclick="setCategory('Non-Coffee',this)">Non-Coffee</button>
+    <button onclick="setCategory('Food',this)">Food</button>
+    <button onclick="setCategory('Desserts',this)">Desserts</button>
+  </div>
+
+  <h2 class="section-title">Explore Our Menu</h2>
+  <div class="menu-grid" id="menuGrid"></div>
+
+  <section class="addons">
+    <h3>Make it Special</h3>
+
+    <div class="addon-row">
+      <label>
+        <input class="addon" type="checkbox"
+          value="Extra Shot" onchange="renderCart()">
+        Extra Shot
+      </label>
+      <b>₹30</b>
+    </div>
+
+    <div class="addon-row">
+      <label>
+        <input type="checkbox" id="syrupCheck"
+          onchange="toggleSyrup();renderCart()">
+        Syrup
+      </label>
+      <b>₹30</b>
+    </div>
+
+    <div class="syrup-options" id="syrupOptions">
+      <label for="syrupFlavor">Choose Syrup Flavour</label>
+      <select id="syrupFlavor" onchange="renderCart()">
+        <option value="Vanilla">Vanilla</option>
+        <option value="Caramel">Caramel</option>
+        <option value="Hazelnut">Hazelnut</option>
+        <option value="Strawberry">Strawberry</option>
+      </select>
+    </div>
+
+    <div class="addon-row">
+      <label>
+        <input class="addon" type="checkbox"
+          value="Whipped Cream" onchange="renderCart()">
+        Whipped Cream
+      </label>
+      <b>₹30</b>
+    </div>
+  </section>
+
+  <section class="cart-box">
+    <h3>Your Order</h3>
+
+    <div id="cartItems">
+      <div class="empty">Your cart is empty.</div>
+    </div>
+
+    <div class="bill-line">
+      <span>Subtotal</span>
+      <b id="subtotal">₹0</b>
+    </div>
+
+    <div class="bill-line">
+      <span>Add-ons</span>
+      <b id="addonTotal">₹0</b>
+    </div>
+
+    <div class="bill-line total">
+      <span>Total Amount</span>
+      <b id="grandTotal">₹0</b>
+    </div>
+
+    <button class="place-order" onclick="placeOrder()">
+      Place Order
+    </button>
+  </section>
+
+</div>
+
+<footer>Thank you for choosing Dream Life Café ♡</footer>
+</main>
+
+<script>
+
+// WHATSAPP NUMBER
+const WHATSAPP_NUMBER = "918929777507";
+
+// ICE CREAM FLAVOURS
+const iceCreamFlavours = [
+  "Vanilla",
+  "Chocolate",
+  "Strawberry",
+  "Butterscotch",
+  "Mango"
+];
+
+let selectedIceCreamFlavour = "Vanilla";
+
+// MENU
+const foods = [
+{id:1,name:"Espresso",price:120,category:"Coffee",image:"espresso.jpg",emoji:"☕"},
+{id:2,name:"Americano",price:140,category:"Coffee",image:"americano.jpg",emoji:"☕"},
+{id:3,name:"Cappuccino",price:160,category:"Coffee",image:"cappuccino.jpg",emoji:"☕"},
+{id:4,name:"Latte",price:160,category:"Coffee",image:"latte.jpg",emoji:"☕"},
+{id:5,name:"Mocha",price:180,category:"Coffee",image:"mocha.jpg",emoji:"☕"},
+{id:6,name:"Caramel Macchiato",price:190,category:"Coffee",image:"caramel.jpg",emoji:"☕"},
+{id:7,name:"Hazelnut Latte",price:190,category:"Coffee",image:"hazelnut.jpg",emoji:"☕"},
+
+{id:8,name:"Hot Chocolate",price:150,category:"Non-Coffee",image:"hotchocolate.jpg",emoji:"🍫"},
+{id:9,name:"Matcha Latte",price:220,category:"Non-Coffee",image:"matcha.jpg",emoji:"🍵"},
+{id:10,name:"Strawberry Milk",price:180,category:"Non-Coffee",image:"strawberry.jpg",emoji:"🍓"},
+{id:11,name:"Mango Smoothie",price:210,category:"Non-Coffee",image:"mango.jpg",emoji:"🥭"},
+{id:12,name:"Blueberry Smoothie",price:210,category:"Non-Coffee",image:"blueberry.jpg",emoji:"🫐"},
+{id:13,name:"Iced Lemon Tea",price:120,category:"Non-Coffee",image:"lemontea.jpg",emoji:"🍋"},
+{id:14,name:"Peach Iced Tea",price:120,category:"Non-Coffee",image:"peachtea.jpg",emoji:"🍑"},
+
+{id:15,name:"Club Sandwich",price:220,category:"Food",image:"sandwich.jpg",emoji:"🥪"},
+{id:16,name:"Chicken Sandwich",price:220,category:"Food",image:"chickensandwich.jpg",emoji:"🥪"},
+{id:17,name:"Cheese Sandwich",price:180,category:"Food",image:"cheesesandwich.jpg",emoji:"🧀"},
+{id:18,name:"Pasta (White/Red Sauce)",price:240,category:"Food",image:"pasta.jpg",emoji:"🍝"},
+{id:19,name:"Cheesy Nachos",price:200,category:"Food",image:"nachos.jpg",emoji:"🧀"},
+{id:20,name:"French Fries",price:120,category:"Food",image:"fries.jpg",emoji:"🍟"},
+{id:21,name:"Garlic Bread",price:120,category:"Food",image:"garlicbread.jpg",emoji:"🥖"},
+
+{id:22,name:"Chocolate Cake",price:180,category:"Desserts",image:"chocolatecake.jpg",emoji:"🍰"},
+{id:23,name:"Cheesecake",price:180,category:"Desserts",image:"cheesecake.jpg",emoji:"🍰"},
+{id:24,name:"Brownie with Ice Cream",price:180,category:"Desserts",image:"brownie.jpg",emoji:"🍨"},
+{id:25,name:"Tiramisu",price:200,category:"Desserts",image:"tiramisu.jpg",emoji:"🍮"},
+{id:26,name:"Chocolate Muffin",price:140,category:"Desserts",image:"muffin.jpg",emoji:"🧁"},
+{id:27,name:"Ice Cream (Single Scoop)",price:100,category:"Desserts",image:"icecream.jpg",emoji:"🍦"}
+];
+
+// Cart keys for ice cream include the selected flavour.
+// Example: 27::Vanilla and 27::Chocolate
+let cart = {};
+let currentCategory = "All";
+
+function enterCafe(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+  renderMenu();
+  renderCart();
+}
+
+function setCategory(category,button){
+  currentCategory=category;
+
+  document.querySelectorAll(".categories button")
+    .forEach(b=>b.classList.remove("active"));
+
+  button.classList.add("active");
+  renderMenu();
+}
+
+// CART KEY
+function getCartKey(id,flavour=""){
+  return flavour ? id+"::"+flavour : String(id);
+}
+
+// CURRENT SELECTED FLAVOUR QUANTITY
+function getSelectedQty(id){
+  if(id===27){
+    return cart[getCartKey(id,selectedIceCreamFlavour)]||0;
+  }
+  return cart[String(id)]||0;
+}
+
+// CHANGE ICE CREAM FLAVOUR
+function changeIceCreamFlavour(value){
+  selectedIceCreamFlavour=value;
+  renderMenu();
+}
+
+function renderMenu(){
+  const grid=document.getElementById("menuGrid");
+  const search=document.getElementById("search").value.toLowerCase();
+
+  const filtered=foods.filter(food=>
+    (currentCategory==="All" || food.category===currentCategory) &&
+    food.name.toLowerCase().includes(search)
+  );
+
+  grid.innerHTML=filtered.map((food,index)=>{
+
+    const qty=getSelectedQty(food.id);
+
+    const flavourSelector = food.id===27 ? `
+      <label class="flavour-label">Choose Ice Cream Flavour</label>
+      <select class="flavour-select"
+        onchange="changeIceCreamFlavour(this.value)">
+        ${iceCreamFlavours.map(flavour=>`
+          <option value="${flavour}"
+            ${selectedIceCreamFlavour===flavour?"selected":""}>
+            ${flavour}
+          </option>
+        `).join("")}
+      </select>
+    ` : "";
+
+    return `
+      <article class="card" style="transition-delay:${(index%4)*70}ms">
+
+        <div class="food-img">
+          <img src="images/${food.image}" alt="${food.name}"
+            onerror="this.outerHTML='<span class=\\'fallback\\'>${food.emoji}</span>'">
+        </div>
+
+        <div class="info">
+          <h3>${food.name}</h3>
+          <div class="price">₹${food.price}</div>
+
+          ${flavourSelector}
+
+          <div class="card-bottom">
+            <span style="font-size:10px;color:#927d6d">
+              ${food.category}
+            </span>
+
+            ${qty===0
+              ? `<button class="add"
+                  onclick="addToCart(${food.id})">ADD +</button>`
+              : `<div class="quantity-control" id="qty-${food.id}">
+                  <button onclick="changeQty(${food.id},-1)">−</button>
+                  <span>${qty}</span>
+                  <button onclick="changeQty(${food.id},1)">+</button>
+                </div>`
+            }
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  observeCards();
+}
+
+function observeCards(){
+  const cards=document.querySelectorAll(".card");
+
+  if(!("IntersectionObserver" in window)){
+    cards.forEach(card=>card.classList.add("visible"));
+    return;
+  }
+
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.08});
+
+  cards.forEach(card=>observer.observe(card));
+}
+
+// ADD TO CART
+function addToCart(id){
+  const flavour = id===27 ? selectedIceCreamFlavour : "";
+  const key=getCartKey(id,flavour);
+
+  cart[key]=(cart[key]||0)+1;
+
+  renderMenu();
+  renderCart();
+
+  const control=document.getElementById("qty-"+id);
+
+  if(control){
+    control.classList.add("pop");
+    setTimeout(()=>control.classList.remove("pop"),300);
+  }
+}
+
+// CHANGE QUANTITY
+function changeQty(id,change){
+  const flavour = id===27 ? selectedIceCreamFlavour : "";
+  const key=getCartKey(id,flavour);
+
+  cart[key]=(cart[key]||0)+change;
+
+  if(cart[key]<=0) delete cart[key];
+
+  renderMenu();
+  renderCart();
+
+  const control=document.getElementById("qty-"+id);
+
+  if(control){
+    control.classList.add("pop");
+    setTimeout(()=>control.classList.remove("pop"),300);
+  }
+}
+
+// SYRUP OPTIONS
+function toggleSyrup(){
+  const checked=document.getElementById("syrupCheck").checked;
+
+  document.getElementById("syrupOptions").style.display=
+    checked ? "block" : "none";
+}
+
+// SELECTED ADDONS
+function getSelectedAddons(){
+  const selected=[
+    ...document.querySelectorAll(".addon:checked")
+  ].map(input=>input.value);
+
+  if(document.getElementById("syrupCheck").checked){
+    const flavour=document.getElementById("syrupFlavor").value;
+    selected.push("Syrup ("+flavour+")");
+  }
+
+  return selected;
+}
+
+// BILL CALCULATION
+function getBill(){
+  let subtotal=0;
+
+  Object.keys(cart).forEach(key=>{
+    const id=parseInt(key.split("::")[0]);
+    const food=foods.find(item=>item.id===id);
+
+    if(food){
+      subtotal+=food.price*cart[key];
+    }
+  });
+
+  const addons=getSelectedAddons();
+  const addonTotal=addons.length*30;
+  const total=subtotal+addonTotal;
+
+  return {subtotal,addonTotal,total,addons};
+}
+
+// CART DISPLAY
+function renderCart(){
+  const cartItems=document.getElementById("cartItems");
+  const bill=getBill();
+  const keys=Object.keys(cart);
+
+  if(keys.length===0){
+    cartItems.innerHTML=
+      '<div class="empty">Your cart is empty.</div>';
+  }else{
+    cartItems.innerHTML=keys.map(key=>{
+
+      const parts=key.split("::");
+      const id=parseInt(parts[0]);
+      const flavour=parts[1]||"";
+      const food=foods.find(item=>item.id===id);
+
+      const itemName=flavour
+        ? food.name+" ("+flavour+")"
+        : food.name;
+
+      return `
+        <div class="cart-item">
+          <div>
+            <b>${itemName}</b><br>
+            <small>₹${food.price} × ${cart[key]}</small>
+          </div>
+          <b>₹${food.price*cart[key]}</b>
+        </div>`;
+    }).join("");
+  }
+
+  document.getElementById("subtotal").textContent=
+    "₹"+bill.subtotal;
+
+  document.getElementById("addonTotal").textContent=
+    "₹"+bill.addonTotal;
+
+  document.getElementById("grandTotal").textContent=
+    "₹"+bill.total;
+}
+
+// WHATSAPP ORDER
+function placeOrder(){
+
+  const keys=Object.keys(cart);
+
+  if(keys.length===0){
+    alert("Please add items to your cart first!");
+    return;
+  }
+
+  const bill=getBill();
+
+  let message=
+    "☕ *NEW ORDER - DREAM LIFE CAFE*\n\n"+
+    "📍 Table: 01\n\n"+
+    "🍽️ *ORDER DETAILS*\n";
+
+  keys.forEach(key=>{
+
+    const parts=key.split("::");
+    const id=parseInt(parts[0]);
+    const flavour=parts[1]||"";
+    const food=foods.find(item=>item.id===id);
+
+    const itemName=flavour
+      ? food.name+" ("+flavour+")"
+      : food.name;
+
+    message+=
+      "\n• "+itemName+
+      "\n  Qty: "+cart[key]+
+      "\n  Price: ₹"+food.price*cart[key]+"\n";
+  });
+
+  message+="\n✨ *ADD-ONS*\n";
+
+  if(bill.addons.length===0){
+    message+="No add-ons selected\n";
+  }else{
+    bill.addons.forEach(addon=>{
+      message+="• "+addon+" - ₹30\n";
+    });
+  }
+
+  message+=
+    "\n----------------------\n"+
+    "Subtotal: ₹"+bill.subtotal+"\n"+
+    "Add-ons: ₹"+bill.addonTotal+"\n"+
+    "💰 *TOTAL: ₹"+bill.total+"*\n"+
+    "----------------------\n\n"+
+    "Thank you!";
+
+  const url=
+    "https://wa.me/"+
+    WHATSAPP_NUMBER+
+    "?text="+encodeURIComponent(message);
+
+  window.location.assign(url);
+}
+
+renderMenu();
+renderCart();
+
+</script>
+</body>
+</html>
